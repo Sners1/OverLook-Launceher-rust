@@ -1,0 +1,165 @@
+.progress-body { display: flex; flex-direction: column; gap: 15px; color: var(--text-color); }
+
+.progress-percent {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.progress-bar-container { width: 100%; }
+.progress-bar-container.small { font-size: 0.8rem; }
+
+.progress-category {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    background: var(--bg-color);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.progress-category-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    opacity: 0.9;
+}
+
+.progress-speed { color: var(--primary-color); font-weight: bold; }
+
+.progress-message {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    opacity: 0.9;
+}
+
+.progress-details {
+    background: var(--bg-color);
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    color: var(--text-color);
+}
+
+.details-toggle {
+    background: var(--panel-hover);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.15s;
+}
+
+.details-toggle:hover { background: var(--border-color); }
+
+.progress-bar-pulse {
+    width: 100%;
+    height: 20px;
+    background: var(--bg-color);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.progress-bar-pulse-fill {
+    height: 100%;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar-pulse-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: pulseWave 1.2s infinite;
+}
+
+@keyframes pulseWave {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.progress-bar-solid {
+    width: 100%;
+    height: 20px;
+    background: var(--bg-color);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.progress-bar-solid-fill {
+    height: 100%;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.ascii-bar {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1rem;
+    color: var(--primary-color);
+    display: block;
+    text-align: center;
+    padding: 4px 0;
+}
+
+.progress-bar-liquid {
+    position: relative;
+    width: 100%;
+    height: 22px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: linear-gradient(180deg, #1a1f26, #2b3440 55%, #151a20);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+}
+
+.progress-bar-liquid-fill {
+    position: relative;
+    height: 100%;
+    transition: width 0.35s ease;
+    background: linear-gradient(180deg, #e8eef5 0%, #9fb0c2 30%, #5f7185 62%, #c7d5e2 100%);
+    box-shadow: 0 0 12px rgba(190, 220, 255, 0.45);
+}
+
+.progress-bar-liquid-wave {
+    position: absolute;
+    inset: -8px -20% auto -20%;
+    height: 18px;
+    border-radius: 45%;
+    background: radial-gradient(ellipse at 30% 60%, rgba(255,255,255,0.85), rgba(255,255,255,0) 65%);
+    animation: liquidWave 2.4s linear infinite;
+    opacity: 0.9;
+}
+
+.progress-bar-liquid-gloss {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.65) 45%, transparent 60%);
+    animation: liquidGloss 1.8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes liquidWave {
+    0% { transform: translateX(-12%) rotate(0deg); }
+    50% { transform: translateX(6%) rotate(3deg); }
+    100% { transform: translateX(-12%) rotate(0deg); }
+}
+
+@keyframes liquidGloss {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+}

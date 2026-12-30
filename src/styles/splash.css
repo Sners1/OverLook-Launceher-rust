@@ -1,0 +1,161 @@
+.premium-splash {
+    position: fixed;
+    inset: 0;
+    background-color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 9999;
+    animation: splashFadeIn 0.8s ease-out forwards;
+}
+
+.premium-splash.hide {
+    animation: splashFadeOut 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    pointer-events: none;
+}
+
+.premium-splash-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    position: relative;
+    padding: 20px;
+}
+
+.premium-eye-wrapper {
+    width: 280px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+    transform-origin: center;
+}
+
+.premium-eye-wrapper.closing {
+    transform: scaleY(0);
+    opacity: 0;
+}
+
+.premium-eye-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 25px var(--glow-color));
+}
+
+.eye-outline {
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    animation: drawEye 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.eye-pupil {
+    fill: var(--primary-color);
+    opacity: 0;
+    animation: fadeInElement 1s ease-out 1s forwards;
+    transition: transform 0.08s ease-out;
+}
+
+.eye-highlight {
+    fill: #ffffff;
+    opacity: 0;
+    animation: fadeInElement 1s ease-out 1.2s forwards;
+    transition: transform 0.08s ease-out;
+}
+
+.eye-scanline {
+    fill: var(--primary-color);
+    opacity: 0;
+    animation: scanLine 2s linear infinite 1.5s;
+}
+
+.premium-logo-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    filter: blur(15px);
+    transform: translateY(20px);
+    animation: logoReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+}
+
+.premium-logo {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--primary-color);
+    letter-spacing: 8px;
+    text-shadow: 0 0 30px var(--glow-color);
+}
+
+.premium-slogan {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-top: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.premium-loading-text-container {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeInElement 0.6s ease-out 2s forwards;
+}
+
+.premium-loading-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: textFadeInOut 1.5s ease-in-out infinite;
+}
+
+@keyframes splashFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes splashFadeOut {
+    0% { opacity: 1; transform: scale(1); filter: blur(0); }
+    100% { opacity: 0; transform: scale(1.05); filter: blur(15px); }
+}
+
+@keyframes drawEye {
+    0% { stroke-dashoffset: 500; }
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes fadeInElement {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes logoReveal {
+    0% { opacity: 0; filter: blur(15px); transform: translateY(20px); letter-spacing: 5px; }
+    100% { opacity: 1; filter: blur(0); transform: translateY(0); letter-spacing: 8px; }
+}
+
+@keyframes scanLine {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100px); opacity: 0; }
+}
+
+@keyframes textFadeInOut {
+    0% { opacity: 0; transform: translateY(5px); }
+    15% { opacity: 1; transform: translateY(0); }
+    85% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-5px); }
+}

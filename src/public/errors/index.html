@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overlook Launcher — База ошибок Minecraft</title>
+    <style>
+        :root {
+            --bg-1: #050508;
+            --bg-2: #0a0a12;
+            --text-main: #f1f5f9;
+            --text-sub: #94a3b8;
+            --text-dim: #64748b;
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --accent: #a855f7;
+            --accent-light: #c084fc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --glass-bg: rgba(20, 20, 30, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-border-hover: rgba(255, 255, 255, 0.16);
+            --code-bg: #020205;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg-1);
+            background-image:
+                    radial-gradient(at 20% 0%, rgba(59, 130, 246, 0.18) 0px, transparent 50%),
+                    radial-gradient(at 80% 20%, rgba(168, 85, 247, 0.14) 0px, transparent 50%),
+                    radial-gradient(at 40% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            background-size: cover;
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-1); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            border: 2px solid var(--bg-1);
+        }
+
+        .wrap { max-width: 960px; margin: 0 auto; padding: 80px 24px 120px; }
+
+        .hero { text-align: center; margin-bottom: 72px; position: relative; }
+
+        .hero .badge-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            backdrop-filter: blur(20px);
+        }
+
+        .hero .badge-top .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-sub);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            margin: 56px 0 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--glass-border), transparent);
+        }
+
+        .error-card {
+            background: rgba(20, 20, 30, 0.82);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, opacity 0.4s ease;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .error-card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .error-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            padding: 1px;
+            background: linear-gradient(135deg, transparent, transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            transition: background 0.3s ease;
+        }
+
+        .error-card:hover {
+            border-color: var(--glass-border-hover);
+            box-shadow: 0 20px 40px -20px rgba(59, 130, 246, 0.3);
+        }
+
+        .error-card.open {
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 20px 60px -20px rgba(59, 130, 246, 0.4);
+        }
+
+        .error-card.open::before {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+
+        .error-header {
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .error-icon {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.4rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .error-icon.danger { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.2); }
+        .error-icon.warning { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.2); }
+        .error-icon.success { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2); }
+
+        .error-title-block { flex: 1; min-width: 0; }
+
+        .error-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            word-break: break-word;
+        }
+
+        .error-subtitle { font-size: 0.85rem; color: var(--text-sub); }
+
+        .error-arrow {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-sub);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s;
+        }
+
+        .error-card.open .error-arrow {
+            transform: rotate(180deg);
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--primary-light);
+        }
+
+        .error-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .error-card.open .error-body { max-height: 2000px; }
+
+        .error-content-inner {
+            padding: 20px 24px 24px;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 4px;
+        }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .tag.blue { background: rgba(59, 130, 246, 0.15); color: #93c5fd; }
+        .tag.red { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+        .tag.orange { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+        .tag.green { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+        .tag.purple { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; }
+
+        .explanation { margin-bottom: 20px; }
+        .explanation p { color: var(--text-sub); margin-bottom: 12px; font-size: 0.95rem; }
+        .explanation p:last-child { margin-bottom: 0; }
+        .explanation strong { color: var(--text-main); font-weight: 600; }
+
+        .example-block {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+        }
+
+        .example-block .example-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            margin-bottom: 12px;
+        }
+
+        .example-block ul { list-style: none; padding: 0; margin: 0; }
+        .example-block ul li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+        .example-block ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-light);
+            font-weight: 700;
+        }
+        .example-block ul li:last-child { margin-bottom: 0; }
+
+        .solution {
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .solution h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--success);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .solution ol { padding-left: 20px; color: var(--text-sub); font-size: 0.9rem; }
+        .solution ol li { margin-bottom: 8px; }
+        .solution ol li:last-child { margin-bottom: 0; }
+
+        .solution code {
+            background: rgba(16, 185, 129, 0.1);
+            color: #6ee7b7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 0.85em;
+        }
+
+        .log-block {
+            background: var(--code-bg);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .log-block .log-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(239, 68, 68, 0.06);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fca5a5;
+            border-bottom: 1px solid rgba(239, 68, 68, 0.15);
+        }
+
+        .log-block pre {
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 0.82rem;
+            color: #fca5a5;
+            line-height: 1.7;
+            white-space: pre;
+        }
+
+        .footer {
+            margin-top: 100px;
+            padding-top: 40px;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .footer .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .footer .logo-mark {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .footer p { font-size: 0.85rem; color: var(--text-dim); }
+
+        .footer .version {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-sub);
+        }
+
+        .feedback-btn {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: linear-gradient(135deg, #3b82f6, #a855f7, #ec4899, #3b82f6);
+            background-size: 300% 300%;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.6);
+            animation: gradientShift 6s ease infinite;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feedback-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 15px 40px -10px rgba(168, 85, 247, 0.8);
+        }
+
+        .feedback-btn:active { transform: translateY(0) scale(0.98); }
+
+        .feedback-btn .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 12px #ffffff;
+            animation: btnPulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.7); }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.open { display: flex; opacity: 1; }
+
+        .modal {
+            background: linear-gradient(180deg, rgba(20, 20, 30, 0.95), rgba(10, 10, 18, 0.98));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 30px 80px -20px rgba(59, 130, 246, 0.5);
+            transform: translateY(20px) scale(0.95);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+        .modal h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal .modal-sub {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .modal .tg-block {
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .modal .tg-block .tg-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            margin-bottom: 4px;
+        }
+
+        .modal .tg-block .tg-handle {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .modal .copy-btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--primary-light);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal .copy-btn:hover { background: rgba(59, 130, 246, 0.25); }
+
+        .modal .copy-btn.copied {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+        }
+
+        .modal .rules {
+            background: rgba(245, 158, 11, 0.06);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .modal .rules .rules-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--warning);
+            margin-bottom: 10px;
+        }
+
+        .modal .rules ul { list-style: none; padding: 0; margin: 0; }
+        .modal .rules ul li {
+            position: relative;
+            padding-left: 18px;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+        }
+        .modal .rules ul li::before {
+            content: '·';
+            position: absolute;
+            left: 4px;
+            color: var(--warning);
+            font-weight: 900;
+            font-size: 1.2rem;
+            line-height: 1;
+            top: 0;
+        }
+
+        .modal .close-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .modal .close-btn:hover { background: rgba(255, 255, 255, 0.08); }
+
+        @media (max-width: 640px) {
+            .wrap { padding: 48px 16px 80px; }
+            .error-header { padding: 18px; gap: 12px; }
+            .error-icon { width: 40px; height: 40px; font-size: 1.2rem; }
+            .error-content-inner { padding: 18px; }
+            .error-title { font-size: 0.95rem; }
+            .feedback-btn { top: 16px; right: 16px; padding: 10px 16px; font-size: 0.8rem; }
+            .modal { padding: 24px; }
+        }
+
+        /* ==== additions ==== */
+        body[data-theme="light"] {
+            --bg-1: #f4f6fb;
+            --bg-2: #e9edf7;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --text-dim: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(15, 23, 42, 0.08);
+            --glass-border-hover: rgba(15, 23, 42, 0.18);
+            --code-bg: #0f172a;
+        }
+
+        body[data-theme="light"] .hero h1 {
+            background: linear-gradient(180deg, #0f172a 0%, #4338ca 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .top-actions {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .theme-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(20px);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--glass-border-hover);
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            padding: 18px 20px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            line-height: 1.1;
+        }
+
+        .stat-card .stat-label {
+            margin-top: 4px;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+        }
+
+        .search-bar {
+            position: sticky;
+            top: 14px;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(20, 20, 30, 0.9);
+            box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.6);
+        }
+
+        .search-bar input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .search-bar input::placeholder { color: var(--text-dim); }
+
+        .search-bar .search-icon { color: var(--text-dim); }
+
+        .search-bar .search-clear {
+            display: none;
+            border: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-sub);
+            border-radius: 8px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .search-bar .search-clear.visible { display: block; }
+
+        .error-card.hidden-by-search { display: none; }
+
+        .search-empty {
+            display: none;
+            padding: 28px;
+            text-align: center;
+            color: var(--text-sub);
+            border: 1px dashed var(--glass-border);
+            border-radius: 14px;
+        }
+
+        .search-empty.visible { display: block; }
+
+        .log-block { position: relative; }
+
+        .log-copy {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.12);
+            color: #fca5a5;
+            font-family: inherit;
+            font-size: 0.72rem;
+            cursor: pointer;
+        }
+
+        .log-copy:hover { background: rgba(239, 68, 68, 0.24); }
+
+        .to-top {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 900;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-main);
+            font-size: 1.1rem;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            backdrop-filter: blur(20px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .to-top.visible { opacity: 1; pointer-events: auto; }
+        .to-top:hover { transform: translateY(-3px); }
+
+        .section-title .section-count {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.14);
+            color: var(--primary-light);
+            letter-spacing: 0;
+        }
+
+        @media (max-width: 640px) {
+            .top-actions { top: 12px; right: 12px; gap: 6px; }
+            .theme-btn, .feedback-btn { padding: 9px 13px; font-size: 0.76rem; }
+            .stats-row { grid-template-columns: 1fr 1fr; }
+            .search-bar { top: 8px; }
+        }
+
+        body[data-theme="light"] .error-card { background: rgba(255, 255, 255, 0.9); }
+        body[data-theme="light"] .stat-card,
+        body[data-theme="light"] .search-bar,
+        body[data-theme="light"] .theme-btn,
+        body[data-theme="light"] .to-top { background: rgba(255, 255, 255, 0.92); }
+
+        .read-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 100%;
+            transform: scaleX(0);
+            transform-origin: 0 50%;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
+            z-index: 3000;
+            pointer-events: none;
+        }
+
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: -6px 0 26px;
+        }
+
+        .quick-nav button {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-sub);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .quick-nav button:hover {
+            color: var(--text-main);
+            border-color: rgba(59, 130, 246, 0.4);
+            background: rgba(59, 130, 246, 0.12);
+        }
+
+        .error-card.revealed { content-visibility: auto; contain-intrinsic-size: 500px; }
+
+        .kbd-hint {
+            margin-top: 10px;
+            font-size: 0.74rem;
+            color: var(--text-dim);
+        }
+
+        .kbd-hint kbd {
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 0.72rem;
+        }
+    </style>
+</head>
+<body>
+<div class="read-progress" id="readProgress"></div>
+
+<div class="top-actions">
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Сменить тему">
+        <span id="themeIcon">🌙</span> <span id="themeLabel">Тёмная тема</span>
+    </button>
+    <button class="feedback-btn" onclick="openModal()">
+        <span class="pulse-dot"></span>
+        Ошибки / Идеи
+    </button>
+</div>
+
+<div class="wrap">
+
+    <div class="hero">
+        <div class="badge-top">
+            <span class="dot"></span>
+            База знаний · Minecraft
+        </div>
+        <h1>Ошибки Minecraft<br>и как их починить</h1>
+        <p>Живой справочник по крашам лаунчеров, модов и Java. Собрано из реальных логов и тысяч часов отладки.</p>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-value" id="statErrors">8</div>
+            <div class="stat-label">разобранных ошибок</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">4</div>
+            <div class="stat-label">категории проблем</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">реальных примеров из логов</div>
+        </div>
+    </div>
+
+    <div class="search-bar">
+        <span class="search-icon">🔎</span>
+        <input id="errorSearch" type="search" placeholder="Поиск по ошибке, моду или симптому... (например: Mixin, Java, память)" oninput="filterErrors()" />
+        <button class="search-clear" id="searchClear" onclick="clearSearch()">Сбросить</button>
+    </div>
+
+    <div class="quick-nav">
+        <button onclick="jumpTo('cat-mods')">⚔️ Конфликты модов</button>
+        <button onclick="jumpTo('cat-deps')">🔌 Зависимости</button>
+        <button onclick="jumpTo('cat-java')">☕ Java и память</button>
+        <button onclick="jumpTo('cat-net')">🌐 Сеть</button>
+        <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ В начало</button>
+    </div>
+    <div class="kbd-hint">Быстрый поиск — клавиша <kbd>/</kbd>. Сброс — <kbd>Esc</kbd>.</div>
+
+    <div class="search-empty" id="searchEmpty">Ничего не найдено. Попробуйте другой запрос.</div>
+
+    <div class="section-title" id="cat-mods">Конфликты модов</div>
+
+    <div class="error-card">
+        <div class="error-header" onclick="toggleError(this)">
+            <div class="error-icon danger">⚔️</div>
+            <div class="error-title-block">
+                <div class="error-title">MixinApplyError — два мода ломают друг друга</div>
+                <div class="error-subtitle">Классика: Sodium + OptiFine или Iris + другая оптимизация</div>
+            </div>
+            <div class="error-arrow">▾</div>
+        </div>
+        <div class="error-body">
+            <div class="error-content-inner">
+                <div class="tags">
+                    <span class="tag red">Краш</span>
+                    <span class="tag purple">Конфликт</span>
+                    <span class="tag blue">Mixin</span>
+                </div>
+                <div class="explanation">
+                    <p><strong>Что происходит.</strong> Два мода одновременно пытаются переписать один и тот же кусок кода Minecraft. Это называется «mixin conflict». Игра запускается, доходит до загрузки модов и падает в самом начале.</p>
+                    <p><strong>Как понять, что это оно.</strong> В логе видно <strong>MixinApplyError</strong> или <strong>Critical injection failure</strong>, а рядом — два мода. Чаще всего это оптимизаторы (Sodium, OptiFine, Embeddium, Rubidium, Iris), потому что все они лезут в рендер-код.</p>
+                </div>
+                <div class="example-block">
+                    <div class="example-title">Реальные примеры таких конфликтов</div>
+                    <ul>
+                        <li><strong>Sodium + OptiFine</strong> — оба переписывают рендер, категорически несовместимы.</li>
+                        <li><strong>Iris + OptiFine</strong> — оба работают с шейдерами, ломают рендер-пайплайн.</li>
+                        <li><strong>Embeddium + Sodium</strong> — два форка одной библиотеки, ставятся только по одному.</li>
+                        <li><strong>Oculus + Iris</strong> — один и тот же мод под разные загрузчики, нельзя вместе.</li>
+                    </ul>
+                </div>
+                <div class="solution">
+                    <h4>✔ Как починить</h4>
+                    <ol>
+                        <li>Откройте лог краша, найдите в имени ошибки два мода.</li>
+                        <li>Удалите один из них. Если это оптимизация — оставьте Sodium (для Fabric) или Embeddium (для Forge).</li>
+                        <li>Перезапустите игру.</li>
+                    </ol>
+                </div>
+                <div class="log-block">
+                    <div class="log-title">Пример из лога</div>
+                    <pre>org.spongepowered.asm.mixin.throwables.MixinApplyError:
+Critical injection failure: @Inject failed in
+net/minecraft/client/renderer/LevelRenderer.class
+   from mod sodium.mixins.json
+   at org.spongepowered.asm.mixin.transformer...
+   Caused by: @Redirect conflicts with OptiFine</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="error-card">
+        <div class="error-header" onclick="toggleError(this)">
+            <div class="error-icon warning">🔁</div>
+            <div class="error-title-block">
+                <div class="error-title">DuplicateMods — мод установлен дважды</div>
+                <div class="error-subtitle">Старая и новая версия мода лежат одновременно</div>
+            </div>
+            <div class="error-arrow">▾</div>
+        </div>
+        <div class="error-body">
+            <div class="error-content-inner">
+                <div class="tags">
+                    <span class="tag orange">Предупреждение</span>
+                    <span class="tag blue">Моды</span>
+                </div>
+                <div class="explanation">
+                    <p><strong>Что происходит.</strong> В папке <code>mods</code> лежат два jar-файла с одинаковым внутренним ID мода.</p>
+                    <p><strong>Как понять.</strong> В логе пишет <strong>DuplicateModsFoundException</strong> или <strong>Attempted to register a duplicate mod id</strong>.</p>
+                </div>
+                <div class="example-block">
+                    <div class="example-title">Частые случаи</div>
+                    <ul>
+                        <li>Обновили модпак поверх старого — старая версия мода осталась.</li>
+                        <li>Скачали мод с CurseForge и вручную с Modrinth.</li>
+                        <li>Скачали «все версии» мода и не удалили лишние.</li>
+                    </ul>
+                </div>
+                <div class="solution">
+                    <h4>✔ Как починить</h4>
+                    <ol>
+                        <li>Откройте папку <code>mods</code> вашей сборки.</li>
+                        <li>Найдите файлы с похожими названиями (без версий).</li>
+                        <li>Оставьте только один — самый новый.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title" id="cat-deps">Отсутствующие зависимости</div>
+
+    <div class="error-card">
+        <div class="error-header" onclick="toggleError(this)">
+            <div class="error-icon warning">🔌</div>
+            <div class="error-title-block">
+                <div class="error-title">ClassNotFoundException — мод не нашёл зависимость</div>
+                <div class="error-subtitle">Один мод требует другой, но его нет в папке</div>
+            </div>
+            <div class="error-arrow">▾</div>
+        </div>
+        <div class="error-body">
+            <div class="error-content-inner">
+                <div class="tags">
+                    <span class="tag red">Краш</span>
+                    <span class="tag orange">Зависимости</span>
+                </div>
+                <div class="explanation">
+                    <p><strong>Что происходит.</strong> Игра пытается загрузить класс из библиотеки, которой физически нет в classpath. В 99% случаев это означает, что у мода отсутствует обязательная зависимость.</p>
+                    <p><strong>Как найти виновника.</strong> После <code>ClassNotFoundException:</code> будет путь к классу. Часто он намекает на мод.</p>
+                </div>
+                <div class="example-block">
+                    <div class="example-title">Реальные примеры</div>
+                    <ul>
+                        <li><strong>Create</strong> не запускается без <strong>Flywheel</strong>.</li>
+                        <li><strong>JEI</strong> на Fabric не запускается без <strong>Fabric API</strong>.</li>
+                        <li><strong>Alex's Mobs</strong> требует <strong>Citadel</strong>.</li>
+                        <li><strong>Architectury</strong> моды требуют <strong>Architectury API</strong>.</li>
+                    </ul>
+                </div>
+                <div class="solution">
+                    <h4>✔ Как починить</h4>
+                    <ol>
+                        <li>Откройте страницу мода на Modrinth или CurseForge.</li>
+                        <li>Посмотрите блок <strong>Dependencies</strong>.</li>
+                        <li>Скачайте обязательные зависимости в папку <code>mods</code>.</li>
+                    </ol>
+                </div>
+                <div class="log-block">
+                    <div class="log-title">Пример из лога</div>
+                    <pre>java.lang.ClassNotFoundException:
+com.simibubi.create.foundation.utility.FlywheelLib
+   at java.net.URLClassLoader.findClass(...)
+   at java.lang.ClassLoader.loadClass(...)</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="error-card">
+        <div class="error-header" onclick="toggleError(this)">
+            <div class="error-icon warning">🧩</div>
+            <div class="error-title-block">
+                <div class="error-title">NoClassDefFoundError — класс «был, но пропал»</div>
+                <div class="error-subtitle">Мод собрался под одну версию API, а на деле другая</div>
+            </div>
+            <div class="error-arrow">▾</div>
+        </div>
+        <div class="error-body">
+            <div class="error-content-inner">
+                <div class="tags">
+                    <span class="tag red">Краш</span>
+                    <span class="tag orange">Зависимости</span>
+                </div>
+                <div class="explanation">
+                    <p><strong>Что происходит.</strong> Класс существует в jar-файле, но у него не нашлось нужных полей/методов из другой библиотеки.</p>
+                </div>
+                <div class="example-block">
+                    <div class="example-title">Типичные ситуации</div>
+                    <ul>
+                        <li><strong>Fabric API</strong> от 1.20.1, а мод собран под 1.20.4.</li>
+                        <li><strong>Forge 47.1</strong> и мод под <strong>Forge 47.2</strong>.</li>
+                        <li>Мод на <strong>Kotlin</strong> без <strong>KotlinForForge</strong> / <strong>Fabric Language Kotlin</strong>.</li>
+                    </ul>
+                </div>
+                <div class="solution">
+                    <h4>✔ Как починить</h4>
+                    <ol>
+                        <li>Убедитесь, что версия API совпадает с версией мода.</li>
+                        <li>Обновите мод до последней версии под вашу MC.</li>
+                        <li>Если мод на Kotlin — поставьте Kotlin Language.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title" id="cat-java">Java и память</div>
+
+    <div class="error-card">
+        <div class="error-header" onclick="toggleError(this)">
+            <div class="error-icon danger">☕</div>
+            <div class="error-title-block">
+                <div class="error-title">UnsupportedClassVersionError — не та версия Java</div>
+                <div class="error-subtitle">Мод собран под Java 17, а лаунчер запустил Java 8</div>
+            </div>
+            <div class="error-arrow">▾</div>
+        </div>
+        <div class="error-body">
+            <div class="error-content-inner">
+                <div class="tags">
+                    <span class="tag red">Краш</span>
+                    <span class="tag blue">Java</span>
+                </div>
+                <div class="explanation">
+                    <p><strong>Что происходит.</strong> Класс скомпилирован под новую версию Java, а запущена старая.</p>
+                    <p><strong>Как расшифровать.</strong> В тексте ошибки есть <code>class file version 61.0</code> и <code>up to 52.0</code>.</p>
+                </div>
+                <div class="example-block">
+                    <div class="example-title">Соответствие class file → Java</div>
+                    <ul>
+                        <li><strong>52.0</strong> → Java 8</li>
+                        <li><strong>55.0</strong> → Java 11</li>
+                        <li><strong>61.0</strong> → Java 17</li>
+                        <li><strong>65.0</strong> → Java 21</li>
+                    </ul>
+                </div>
+                <div class="solution">
+                    <h4>✔ Как починить</h4>
+                    <ol>
+                        <li>Для 1.16.5 и ниже — Java 8.</li>
+                        <li>Для 1.17 – 1.20.4 — Java 17.</li>
+                        <li>Для 1.20.5+ — Java 21.</li>
+                    </ol>
+                </div>
+                <div class="log-block">
+                    <div class="log-title">Пример из лога</div>
+                    <pre>java.lang.UnsupportedClassVersionError:
+com/example/mod/Main has been compiled by a
+more recent version of the Java Runtime
+(class file version 61.0), this version of
+the Java Runtime only recognizes class file
+versions up to 52.0</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="error-card">
+        <div class="error-header" onclick="toggleError(this)">
+            <div class="error-icon danger">💾</div>
+            <div class="error-title-block">
+                <div class="error-title">OutOfMemoryError — не хватило оперативной памяти</div>
+                <div class="error-subtitle">Выделено мало RAM или слишком много тяжёлых модов</div>
+            </div>
+            <div class="error-arrow">▾</div>
+        </div>
+        <div class="error-body">
+            <div class="error-content-inner">
+                <div class="tags">
+                    <span class="tag red">Краш</span>
+                    <span class="tag orange">Память</span>
+                </div>
+                <div class="explanation">
+                    <p><strong>Что происходит.</strong> Java-машина исчерпала выделенный лимит памяти.</p>
+                    <p><strong>Как понять.</strong> В логе <code>java.lang.OutOfMemoryError: Java heap space</code>.</p>
+                </div>
+                <div class="solution">
+                    <h4>✔ Как починить</h4>
+                    <ol>
+                        <li>Увеличьте RAM в настройках сборки до рекомендуемой.</li>
+                        <li>Не больше 80% от всей ОЗУ системы.</li>
+                        <li>Закройте браузер и тяжёлые программы.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title" id="cat-net">Сеть и лаунчер</div>
+
+    <div class="error-card">
+        <div class="error-header" onclick="toggleError(this)">
+            <div class="error-icon warning">🌐</div>
+            <div class="error-title-block">
+                <div class="error-title">Connection reset / Failed to fetch — сеть режется</div>
+                <div class="error-subtitle">Не работают Modrinth, CurseForge или Mojang</div>
+            </div>
+            <div class="error-arrow">▾</div>
+        </div>
+        <div class="error-body">
+            <div class="error-content-inner">
+                <div class="tags">
+                    <span class="tag orange">Сеть</span>
+                    <span class="tag blue">Лаунчер</span>
+                </div>
+                <div class="explanation">
+                    <p><strong>Что происходит.</strong> Лаунчер не может скачать моды или файлы игры.</p>
+                </div>
+                <div class="solution">
+                    <h4>✔ Как починить</h4>
+                    <ol>
+                        <li>Включите VPN или отключите его.</li>
+                        <li>Смените DNS на <code>1.1.1.1</code> или <code>8.8.8.8</code>.</li>
+                        <li>Попробуйте Zapret.</li>
+                        <li>Проверьте антивирус.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="error-card">
+        <div class="error-header" onclick="toggleError(this)">
+            <div class="error-icon success">🛡️</div>
+            <div class="error-title-block">
+                <div class="error-title">InvalidMixinException — мод сломал код Minecraft</div>
+                <div class="error-subtitle">Мод несовместим с версией игры или другим модом</div>
+            </div>
+            <div class="error-arrow">▾</div>
+        </div>
+        <div class="error-body">
+            <div class="error-content-inner">
+                <div class="tags">
+                    <span class="tag red">Краш</span>
+                    <span class="tag purple">Mixin</span>
+                </div>
+                <div class="explanation">
+                    <p><strong>Что происходит.</strong> Мод пропатчил несуществующий метод.</p>
+                </div>
+                <div class="example-block">
+                    <div class="example-title">Частые причины</div>
+                    <ul>
+                        <li>Мод под <strong>1.20.1</strong> поставлен в <strong>1.20.4</strong>.</li>
+                        <li>Forge-мод на NeoForge без адаптера.</li>
+                        <li>Quilt-мод на чистом Fabric.</li>
+                    </ul>
+                </div>
+                <div class="solution">
+                    <h4>✔ Как починить</h4>
+                    <ol>
+                        <li>Сверьте версию мода с версией MC.</li>
+                        <li>Сверьте загрузчик.</li>
+                        <li>Для Quilt-модов ставьте Quilt Loader.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="logo">
+            <div class="logo-mark">👁</div>
+            Overlook Launcher
+        </div>
+        <p>База знаний · Обновляется вместе с лаунчером</p>
+        <div class="version">v1.4.88 · 2026</div>
+    </div>
+
+</div>
+
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Наверх">↑</button>
+
+<div class="modal-overlay" id="feedbackModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+        <h3>Нашли несоответствие?</h3>
+        <p class="modal-sub">Знаете ещё ошибки, хотите предложить пример или добавить в базу? Пишите напрямую.</p>
+
+        <div class="tg-block">
+            <div>
+                <div class="tg-label">Telegram</div>
+                <div class="tg-handle">@Sners1</div>
+            </div>
+            <button class="copy-btn" id="copyBtn" onclick="copyHandle(this)">Копировать</button>
+        </div>
+
+        <div class="rules">
+            <div class="rules-title">⚠ Как писать</div>
+            <ul>
+                <li>Сразу к делу — без «привет», «извини», «не занят?»</li>
+                <li>Структурируй: что случилось, что хотел, что предлагаешь</li>
+                <li>Если это ошибка — приложи кусок лога или скриншот</li>
+                <li>Одно сообщение — одна тема</li>
+            </ul>
+        </div>
+
+        <button class="close-btn" onclick="closeModal()">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    function toggleError(header) {
+        const card = header.closest('.error-card');
+        card.classList.toggle('open');
+    }
+
+    function openModal() {
+        document.getElementById('feedbackModal').classList.add('open');
+    }
+
+    function closeModal() {
+        document.getElementById('feedbackModal').classList.remove('open');
+        const btn = document.getElementById('copyBtn');
+        btn.classList.remove('copied');
+        btn.textContent = 'Копировать';
+    }
+
+    function copyHandle(btn) {
+        navigator.clipboard.writeText('@Sners1').then(() => {
+            btn.classList.add('copied');
+            btn.textContent = '✓ Скопировано';
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                btn.textContent = 'Копировать';
+            }, 2000);
+        }).catch(() => {
+            btn.textContent = 'Ошибка';
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+    });
+
+
+    function toggleTheme() {
+        const body = document.body;
+        const light = body.getAttribute('data-theme') === 'light';
+        body.setAttribute('data-theme', light ? 'dark' : 'light');
+        document.getElementById('themeIcon').textContent = light ? '🌙' : '☀️';
+        document.getElementById('themeLabel').textContent = light ? 'Тёмная тема' : 'Светлая тема';
+        try { localStorage.setItem('overlook_errors_theme', light ? 'dark' : 'light'); } catch {}
+    }
+
+    function filterErrors() {
+        const input = document.getElementById('errorSearch');
+        const query = input.value.trim().toLowerCase();
+        const cards = document.querySelectorAll('.error-card');
+        let visible = 0;
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            const match = !query || text.includes(query);
+            card.classList.toggle('hidden-by-search', !match);
+            if (match) visible++;
+        });
+        document.getElementById('searchClear').classList.toggle('visible', !!query);
+        document.getElementById('searchEmpty').classList.toggle('visible', visible === 0);
+        document.getElementById('statErrors').textContent = String(visible);
+    }
+
+    function clearSearch() {
+        document.getElementById('errorSearch').value = '';
+        filterErrors();
+    }
+
+    function attachLogCopyButtons() {
+        document.querySelectorAll('.log-block').forEach(block => {
+            if (block.querySelector('.log-copy')) return;
+            const btn = document.createElement('button');
+            btn.className = 'log-copy';
+            btn.textContent = 'Копировать';
+            btn.addEventListener('click', () => {
+                const pre = block.querySelector('pre');
+                if (!pre) return;
+                navigator.clipboard.writeText(pre.textContent).then(() => {
+                    btn.textContent = '✓ Скопировано';
+                    setTimeout(() => { btn.textContent = 'Копировать'; }, 1800);
+                }).catch(() => { btn.textContent = 'Ошибка'; });
+            });
+            block.appendChild(btn);
+        });
+    }
+
+    function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem('overlook_errors_theme'); } catch {}
+        if (saved === 'light') {
+            document.body.setAttribute('data-theme', 'light');
+            document.getElementById('themeIcon').textContent = '☀️';
+            document.getElementById('themeLabel').textContent = 'Светлая тема';
+        }
+    }
+
+    window.addEventListener('scroll', () => {
+        document.getElementById('toTop').classList.toggle('visible', window.scrollY > 500);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeModal(); if (document.activeElement?.id === 'errorSearch') clearSearch(); }
+        if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') {
+            e.preventDefault();
+            document.getElementById('errorSearch').focus();
+        }
+    });
+
+    initTheme();
+    attachLogCopyButtons();
+    updateReadProgress();
+
+    function jumpTo(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateReadProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - window.innerHeight;
+        const value = max > 0 ? window.scrollY / max : 0;
+        const bar = document.getElementById('readProgress');
+        if (bar) bar.style.transform = `scaleX(${Math.min(1, Math.max(0, value))})`;
+       }
+    window.addEventListener('scroll', updateReadProgress, { passive: true });
+
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.error-card').forEach(card => {
+        observer.observe(card);
+    });
+</script>
+</body>
+</html>

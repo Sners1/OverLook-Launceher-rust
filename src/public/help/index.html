@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бестиарий OverLook</title>
+<style>
+:root {
+  --bg: #080c12;
+  --panel: rgba(18, 28, 40, 0.72);
+  --panel-strong: rgba(22, 34, 48, 0.9);
+  --border: rgba(126, 176, 205, 0.18);
+  --text: #eaf3f8;
+  --muted: #9db3c2;
+  --accent: #67d7ff;
+  --accent-2: #7ef0c4;
+  --danger: #ff6b6b;
+  --warning: #ffbf69;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; min-height: 100vh; color: var(--text); font-family: "Segoe UI", "Inter", system-ui, sans-serif; background: radial-gradient(circle at 12% 8%, rgba(103,215,255,0.16), transparent 32%), radial-gradient(circle at 88% 18%, rgba(126,240,196,0.12), transparent 34%), radial-gradient(circle at 50% 100%, rgba(38,74,112,0.35), transparent 55%), var(--bg); line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 46px 46px; mask-image: radial-gradient(circle at 50% 20%, #000 0%, transparent 78%); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 26px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); background: rgba(8,12,18,0.76); border-bottom: 1px solid var(--border); }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.4px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #061018; font-weight: 900; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav a { padding: 8px 13px; border-radius: 10px; border: 1px solid transparent; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+.nav a:hover { color: var(--text); border-color: var(--border); background: rgba(255,255,255,0.04); text-decoration: none; }
+.wrap { width: min(1180px, 94vw); margin: 0 auto; padding: 34px 0 70px; }
+.hero { position: relative; overflow: hidden; padding: 42px; border-radius: 26px; border: 1px solid var(--border); background: linear-gradient(145deg, rgba(30,48,66,0.72), rgba(10,17,24,0.82)); box-shadow: 0 0 0 1px rgba(103,215,255,0.16), 0 22px 60px rgba(0,0,0,0.55); }
+.hero::after { content: "BESTIARY"; position: absolute; right: -14px; bottom: -26px; font-size: 110px; font-weight: 900; letter-spacing: 8px; color: rgba(103,215,255,0.05); pointer-events: none; }
+.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2.4px; font-size: 0.75rem; font-weight: 800; }
+h1 { margin: 10px 0 12px; font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.1; }
+.hero p { margin: 0; max-width: 720px; color: var(--muted); }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.chip { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); font-size: 0.82rem; color: var(--text); }
+.section { margin-top: 34px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+h2 { margin: 0; font-size: 1.55rem; }
+.section-note { color: var(--muted); font-size: 0.88rem; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card { padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 14px 34px rgba(0,0,0,0.28); }
+.card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; background: rgba(103,215,255,0.14); color: var(--accent); margin-bottom: 8px; }
+.tag.warn { background: rgba(255,191,105,0.14); color: var(--warning); }
+.tag.danger { background: rgba(255,107,107,0.14); color: var(--danger); }
+.faq { display: flex; flex-direction: column; gap: 10px; }
+.faq-item { border: 1px solid var(--border); border-radius: 14px; background: var(--panel); overflow: hidden; }
+.faq-question { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 20px; border: 0; background: transparent; color: var(--text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.faq-question:hover { background: rgba(255,255,255,0.035); }
+.faq-icon { width: 24px; height: 24px; flex-shrink: 0; border-radius: 8px; display: grid; place-items: center; border: 1px solid var(--border); color: var(--accent); transition: transform 0.3s ease; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+.faq-answer-inner { padding: 0 20px 18px; color: var(--muted); font-size: 0.94rem; }
+.faq-answer-inner ol, .faq-answer-inner ul { padding-left: 20px; }
+.faq-answer-inner li { margin-bottom: 7px; }
+.faq-answer-inner code { background: rgba(103,215,255,0.1); padding: 1px 6px; border-radius: 5px; color: var(--accent); font-family: Consolas, monospace; font-size: 0.88em; }
+.links { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.link-card { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+.link-card:hover { transform: translateY(-2px); border-color: rgba(103,215,255,0.45); background: var(--panel-strong); text-decoration: none; }
+.link-card img { width: 38px; height: 38px; object-fit: contain; border-radius: 9px; background: rgba(255,255,255,0.06); padding: 5px; }
+.link-card b { display: block; color: var(--text); font-size: 0.98rem; }
+.link-card span { display: block; color: var(--muted); font-size: 0.8rem; }
+.callout { padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,191,105,0.3); background: rgba(255,191,105,0.07); color: var(--text); font-size: 0.92rem; }
+.footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+@media (max-width: 760px) { .topbar { flex-direction: column; align-items: flex-start; padding: 14px 18px; } .hero { padding: 28px 22px; } .hero::after { font-size: 64px; } .wrap { padding-top: 22px; } .section-head { flex-direction: column; } }
+</style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">OL</span> OverLook Launcher</div>
+  <nav class="nav">
+    <a href="#mods">Моды</a>
+    <a href="#launcher">Лаунчер</a>
+    <a href="#faq">FAQ</a>
+    <a href="#zapret">Zapret</a>
+    <a href="#links">Ссылки</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Справочник пользователя</div>
+    <h1>Бестиарий OverLook</h1>
+    <p>Здесь собраны понятные ответы на частые вопросы, решения проблем с модами, запуском и интернетом. Если игра не запускается, начните с раздела FAQ, затем проверьте «Моды» и «Лаунчер».</p>
+    <div class="hero-chips"><span class="chip">Java и RAM</span><span class="chip">Forge / Fabric / NeoForge</span><span class="chip">Конфликты модов</span><span class="chip">Zapret и сеть</span></div>
+  </section>
+  <section class="section" id="mods">
+    <div class="section-head"><h2>Моды</h2><span class="section-note">Установка, версии и конфликты</span></div>
+    <div class="grid">
+      <article class="card"><span class="tag">Проверка версий</span><h3>Один мод — одна версия</h3><p>В папке <code>mods</code> не должно быть двух JAR одного мода. Лаунчер показывает дубликаты в разделе «Моды» и в диагностике.</p></article>
+      <article class="card"><span class="tag warn">Зависимости</span><h3>Не хватает библиотеки</h3><p>Если мод требует Fabric API, Cloth Config, Architectury или другой мод, установите его той же версией для вашей версии Minecraft и загрузчика.</p></article>
+      <article class="card"><span class="tag danger">Конфликты</span><h3>Красные рёбра графа</h3><p>Откройте «Граф зависимостей» в окне сборки. Красные рёбра означают конфликт из манифеста мода. Клик по узлу покажет подробности.</p></article>
+    </div>
+  </section>
+  <section class="section" id="launcher">
+    <div class="section-head"><h2>Лаунчер</h2><span class="section-note">Запуск, Java, память, целостность</span></div>
+    <div class="grid">
+      <article class="card"><span class="tag">Java</span><h3>Какая Java нужна</h3><p>Minecraft 1.16 и ниже — Java 8. 1.17–1.20.4 — Java 17. 1.20.5 и новее — Java 21. Для новых снапшотов может понадобиться Java 22+.</p></article>
+      <article class="card"><span class="tag">RAM</span><h3>Сколько выделить</h3><p>Ванилла: 2–4 ГБ. Средняя сборка: 4–6 ГБ. Тяжёлый модпак: 6–10 ГБ. Не ставьте больше половины всей оперативной памяти компьютера.</p></article>
+      <article class="card"><span class="tag">Целостность</span><h3>Файлы и SHA-1</h3><p>В настройках сборки есть диагностика. Кнопка «Перекачать» исправит повреждённые библиотеки, а HTML-отчёт можно отправить в поддержку.</p></article>
+    </div>
+  </section>
+  <section class="section" id="faq">
+    <div class="section-head"><h2>Частые вопросы</h2><span class="section-note">Нажмите на вопрос, чтобы раскрыть ответ</span></div>
+    <div class="faq" id="faqList">
+      <div class="faq-item"><button class="faq-question" type="button">Почему игра лагает?<span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Причины почти всегда делятся на три группы: память, моды и драйверы.</p><ol><li><b>Память.</b> Выделите сборке 4–6 ГБ. Слишком мало — игра постоянно загружает файлы с диска, слишком много — Java тратит время на сборку мусора. Не выставляйте больше 50% всей RAM.</li><li><b>Моды.</b> Sodium, Embeddium, FerriteCore, ModernFix и Lithium сильно повышают FPS. Тяжёлые шейдеры и сотни модов требуют мощной видеокарты.</li><li><b>Драйверы.</b> Обновите драйвер видеокарты с официального сайта NVIDIA, AMD или Intel. Включите «Высокую производительность» в настройках Windows.</li><li><b>Фон.</b> Закройте браузер с вкладками, тяжёлые программы и лишние клиенты игры.</li></ol></div></div></div>
+      <div class="faq-item"><button class="faq-question" type="button">Как добавить мод?<span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner"><ol><li>Откройте нужную сборку и перейдите на вкладку «Моды».</li><li>Нажмите «Скачать мод» и найдите мод на Modrinth или CurseForge. Проверьте версию Minecraft и загрузчик.</li><li>Дождитесь установки. Лаунчер сам проверит манифест и предупредит о конфликте.</li><li>Если мод скачан вручную, перетащите JAR в окно сборки или положите в папку <code>mods</code>.</li><li>Запустите игру и проверьте лог на ошибки.</li></ol></div></div></div>
+      <div class="faq-item"><button class="faq-question" type="button">Что такое Zapret?<span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Zapret — инструмент обхода DPI-блокировок провайдера. Он помогает открывать Modrinth, Discord и YouTube там, где соединение сбрасывается.</p><p>Zapret не является VPN и не меняет IP-адрес. Скачивайте его только из официального репозитория: <a href="https://github.com/flowseal/zapret-discord-youtube" target="_blank" rel="noopener">github.com/flowseal/zapret-discord-youtube</a>.</p><p>После запуска проверьте, что Modrinth открывается в браузере, и повторите установку мода в лаунчере.</p></div></div></div>
+      <div class="faq-item"><button class="faq-question" type="button">Как исправить конфликт модов?<span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner"><ol><li>Откройте сборку и нажмите «Конфликты».</li><li>Удалите дубликаты одного мода: в папке должна остаться только одна версия JAR.</li><li>Проверьте, что все моды собраны под один загрузчик: Forge-мод не работает в NeoForge или Fabric-сборке.</li><li>Откройте «Граф зависимостей» и посмотрите красные рёбра — это объявленные конфликты.</li><li>Удалите или замените конфликтующий мод через «Найти замену».</li></ol></div></div></div>
+      <div class="faq-item"><button class="faq-question" type="button">Как настроить RAM?<span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner"><ul><li><b>Ванилла и лёгкие сборки:</b> 2048–4096 МБ.</li><li><b>Средние сборки с 50–100 модами:</b> 4096–6144 МБ.</li><li><b>Тяжёлые модпаки и шейдеры:</b> 6144–10240 МБ, если у вас 16 ГБ RAM и больше.</li><li><b>Сервер и клиент одновременно:</b> оставьте системе минимум 4 ГБ.</li></ul><p>В окне сборки откройте «Настройки» и выставьте память ползунком. Лаунчер подскажет рекомендованное значение.</p></div></div></div>
+      <div class="faq-item"><button class="faq-question" type="button">Игра вылетает с ошибкой Java<span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Сначала проверьте версию Java в диагностике сборки. Ошибка <code>UnsupportedClassVersionError</code> означает, что Java слишком старая. Установите нужную версию и укажите путь к ней в настройках сборки.</p><p>Если ошибка появилась после установки мода, отключите последние моды и запустите снова. Логи хранятся во вкладке «Журнал».</p></div></div></div>
+    </div>
+  </section>
+  <section class="section" id="zapret">
+    <div class="section-head"><h2>Zapret</h2><span class="section-note">Обход блокировок Modrinth и Discord</span></div>
+    <div class="callout">Скачивайте Zapret только из официального репозитория. Не запускайте сторонние сборки от неизвестных авторов. После запуска перезапустите браузер и лаунчер.</div>
+  </section>
+  <section class="section" id="links">
+    <div class="section-head"><h2>Полезные ссылки</h2><span class="section-note">Официальные сайты и репозитории</span></div>
+    <div class="links">
+      <a class="link-card" href="https://modrinth.com" target="_blank" rel="noopener"><img src="modrinth.png" alt=""><div><b>Modrinth</b><span>Моды, модпаки и шейдеры</span></div></a>
+      <a class="link-card" href="https://www.curseforge.com/minecraft" target="_blank" rel="noopener"><img src="curseforge.png" alt=""><div><b>CurseForge</b><span>Крупный каталог модов</span></div></a>
+      <a class="link-card" href="https://github.com/flowseal/zapret-discord-youtube" target="_blank" rel="noopener"><img src="zapret.png" alt=""><div><b>Zapret</b><span>Официальный репозиторий</span></div></a>
+      <a class="link-card" href="https://ely.by" target="_blank" rel="noopener"><img src="crash.png" alt=""><div><b>Ely.by</b><span>Скины и аккаунты</span></div></a>
+      <a class="link-card" href="https://github.com" target="_blank" rel="noopener"><img src="github.png" alt=""><div><b>GitHub</b><span>Исходники и обновления</span></div></a>
+      <a class="link-card" href="https://minecraft.wiki" target="_blank" rel="noopener"><img src="logs.png" alt=""><div><b>Minecraft Wiki</b><span>Справочник по игре</span></div></a>
+    </div>
+  </section>
+  <footer class="footer"><span>OverLook Launcher · Бестиарий пользователя</span><span>Версия 20.11.26.22.40</span></footer>
+</main>
+<script>
+(function () {
+  var items = document.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    var button = item.querySelector('.faq-question');
+    var answer = item.querySelector('.faq-answer');
+    button.addEventListener('click', function () {
+      var isOpen = item.classList.contains('open');
+      items.forEach(function (other) {
+        other.classList.remove('open');
+        other.querySelector('.faq-answer').style.maxHeight = '0px';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+  window.addEventListener('resize', function () {
+    items.forEach(function (item) {
+      if (item.classList.contains('open')) {
+        item.querySelector('.faq-answer').style.maxHeight = item.querySelector('.faq-answer').scrollHeight + 'px';
+      }
+    });
+  });
+  document.querySelectorAll('.nav a').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      var target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

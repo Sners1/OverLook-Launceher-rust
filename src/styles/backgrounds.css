@@ -1,0 +1,407 @@
+
+.ny-bg-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(180deg, #030b1d 0%, #071a3a 48%, #0d2f56 100%);
+}
+
+.ny-bg-glow {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 76% 18%, rgba(191, 219, 254, 0.18), transparent 28%),
+        radial-gradient(circle at 22% 78%, rgba(56, 189, 248, 0.12), transparent 36%);
+}
+
+.ny-bg-moon {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: clamp(84px, 10vw, 150px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 34%, #ffffff 0%, #e0f2fe 48%, #bae6fd 100%);
+    box-shadow: 0 0 38px rgba(224, 242, 254, 0.75), 0 0 120px rgba(125, 211, 252, 0.35);
+    opacity: 0.92;
+}
+
+.ny-bg-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #f8fafc;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+    animation: nyBgTwinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes nyBgTwinkle {
+    0%, 100% { opacity: 0.28; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+.ny-bg-flake {
+    position: absolute;
+    top: -12px;
+    border-radius: 50%;
+    background: #f8fafc;
+    opacity: 0.78;
+    animation-name: nyBgFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes nyBgFall {
+    from { transform: translate3d(0, -10px, 0); }
+    to { transform: translate3d(28px, 105vh, 0); }
+}
+
+.ny-bg-hill {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 62%, #94a3b8 100%);
+    box-shadow: inset 0 18px 28px rgba(255, 255, 255, 0.5);
+}
+
+.ny-bg-hill-back {
+    bottom: -15%;
+    height: 48%;
+    opacity: 0.62;
+    transform: rotate(-2deg);
+}
+
+.ny-bg-hill-front {
+    bottom: -24%;
+    height: 46%;
+    background: linear-gradient(180deg, #f8fafc 0%, #dbeafe 70%, #bfdbfe 100%);
+    transform: rotate(2deg);
+}
+
+.halloween-bg-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(180deg, #05010a 0%, #12051f 42%, #2a0d2e 72%, #160818 100%);
+}
+
+.halloween-bg-sky {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 80% 16%, rgba(168, 85, 247, 0.2), transparent 30%),
+        radial-gradient(circle at 20% 72%, rgba(249, 115, 22, 0.12), transparent 38%);
+}
+
+.halloween-bg-moon {
+    position: absolute;
+    top: 8%;
+    right: 11%;
+    width: clamp(96px, 12vw, 178px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 32%, #fff7ed 0%, #fed7aa 38%, #fb923c 72%, #c2410c 100%);
+    box-shadow: 0 0 40px rgba(251, 146, 60, 0.7), 0 0 130px rgba(249, 115, 22, 0.32);
+    opacity: 0.94;
+}
+
+.halloween-bg-crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(124, 45, 18, 0.2);
+    box-shadow: inset 1px 1px 3px rgba(69, 26, 3, 0.35);
+}
+
+.crater-one { width: 18%; height: 18%; top: 25%; left: 27%; }
+.crater-two { width: 12%; height: 12%; top: 55%; left: 62%; }
+.crater-three { width: 9%; height: 9%; top: 18%; left: 60%; }
+
+.halloween-bg-stars {
+    position: absolute;
+    inset: 0;
+}
+
+.halloween-bg-stars span {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fde68a;
+    box-shadow: 0 0 7px rgba(253, 230, 138, 0.8);
+    animation: halloweenBgTwinkle 3.4s ease-in-out infinite;
+}
+
+.halloween-bg-stars span:nth-child(1) { left: 8%; top: 14%; }
+.halloween-bg-stars span:nth-child(2) { left: 19%; top: 8%; animation-delay: 0.7s; }
+.halloween-bg-stars span:nth-child(3) { left: 31%; top: 20%; animation-delay: 1.2s; }
+.halloween-bg-stars span:nth-child(4) { left: 45%; top: 11%; animation-delay: 0.4s; }
+.halloween-bg-stars span:nth-child(5) { left: 58%; top: 24%; animation-delay: 1.8s; }
+.halloween-bg-stars span:nth-child(6) { left: 66%; top: 7%; animation-delay: 1s; }
+.halloween-bg-stars span:nth-child(7) { left: 88%; top: 31%; animation-delay: 0.2s; }
+.halloween-bg-stars span:nth-child(8) { left: 94%; top: 12%; animation-delay: 1.5s; }
+
+@keyframes halloweenBgTwinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.75); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.halloween-bg-bat {
+    position: absolute;
+    fill: #07020c;
+    opacity: 0.86;
+    filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.35));
+    animation-name: halloweenBgBatFly;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes halloweenBgBatFly {
+    0% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+    50% { transform: translate3d(42px, -18px, 0) rotate(7deg); }
+    100% { transform: translate3d(-24px, 24px, 0) rotate(-3deg); }
+}
+
+.halloween-bg-house {
+    position: absolute;
+    left: 8%;
+    bottom: 7%;
+    width: clamp(300px, 42vw, 620px);
+    height: auto;
+    opacity: 0.94;
+    filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.75));
+}
+
+.halloween-bg-house-body { fill: #0c0613; }
+.halloween-bg-house-roof { fill: #170a22; }
+.halloween-bg-house-tower { fill: #0a050f; }
+.halloween-bg-door { fill: #030107; }
+.halloween-bg-branch { fill: none; stroke: #09030e; stroke-width: 9; stroke-linecap: round; }
+.halloween-bg-window { fill: #fbbf24; }
+.halloween-bg-window.glow-a { animation: halloweenWindowPulse 3.2s ease-in-out infinite; }
+.halloween-bg-window.glow-b { animation: halloweenWindowPulse 2.4s ease-in-out infinite reverse; }
+
+@keyframes halloweenWindowPulse {
+    0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 3px #fbbf24); }
+    50% { opacity: 1; filter: drop-shadow(0 0 12px #f59e0b); }
+}
+
+.halloween-bg-graves {
+    position: absolute;
+    right: 18%;
+    bottom: 14%;
+    width: 180px;
+    height: 90px;
+    opacity: 0.75;
+}
+
+.grave {
+    position: absolute;
+    bottom: 0;
+    width: 26px;
+    height: 46px;
+    border-radius: 13px 13px 3px 3px;
+    background: #1a1022;
+    box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.03);
+}
+
+.grave-one { left: 8%; transform: rotate(-5deg); }
+.grave-two { left: 42%; height: 58px; transform: rotate(3deg); }
+.grave-three { left: 72%; height: 38px; transform: rotate(-2deg); }
+
+.halloween-bg-pumpkin {
+    position: absolute;
+    bottom: 18px;
+    fill: #f97316;
+    opacity: 0.82;
+    filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.4));
+    animation: halloweenBgPumpkinSway 4.2s ease-in-out infinite alternate;
+}
+
+.halloween-bg-pumpkin-stem { fill: #4ade80; }
+.halloween-bg-pumpkin-face { fill: #120818; }
+
+@keyframes halloweenBgPumpkinSway {
+    from { transform: rotate(-3deg) translateY(0); }
+    to { transform: rotate(3deg) translateY(-5px); }
+}
+
+.halloween-bg-fog {
+    position: absolute;
+    left: -15%;
+    width: 130%;
+    height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(216, 180, 254, 0.2) 0%, rgba(168, 85, 247, 0.08) 42%, transparent 72%);
+    filter: blur(18px);
+    animation: halloweenFogDrift 12s ease-in-out infinite alternate;
+}
+
+.fog-one { bottom: -52px; }
+.fog-two { bottom: 10px; opacity: 0.55; animation-duration: 17s; animation-direction: alternate-reverse; }
+
+@keyframes halloweenFogDrift {
+    from { transform: translate3d(-5%, 0, 0) scaleX(1); }
+    to { transform: translate3d(5%, -10px, 0) scaleX(1.08); }
+}
+
+
+.pumpkin-hail {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.pumpkin-hail-item {
+    position: absolute;
+    top: -15vh;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    animation-name: pumpkinHailFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+}
+
+.pumpkin-hail-body { fill: #f97316; stroke: #7c2d12; stroke-width: 2; }
+.pumpkin-hail-stem { fill: #365314; }
+.pumpkin-hail-face { fill: #431407; }
+
+@keyframes pumpkinHailFall {
+    0% {
+        transform: translate3d(0, -15vh, 0) rotate(0deg) scale(0.85);
+        opacity: 0;
+    }
+    8% { opacity: var(--pumpkin-opacity, 0.7); }
+    90% { opacity: var(--pumpkin-opacity, 0.7); }
+    100% {
+        transform: translate3d(var(--pumpkin-drift), 118vh, 0) rotate(var(--pumpkin-spin)) scale(1.05);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pumpkin-hail { display: none; }
+}
+
+
+.ny-bg-sky {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% -20%, rgba(56, 189, 248, 0.25), transparent 55%);
+}
+
+.ny-bg-aurora {
+    position: absolute;
+    top: -10%;
+    width: 70%;
+    height: 62%;
+    filter: blur(42px);
+    opacity: 0.55;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+.ny-bg-aurora-a {
+    left: -10%;
+    background: conic-gradient(from 210deg at 40% 30%, rgba(94, 234, 212, 0.3), rgba(56, 189, 248, 0.22), transparent 65%);
+    animation: nyAuroraA 18s ease-in-out infinite alternate;
+}
+
+.ny-bg-aurora-b {
+    right: -18%;
+    background: conic-gradient(from 20deg at 60% 40%, rgba(167, 139, 250, 0.26), rgba(56, 189, 248, 0.2), transparent 68%);
+    animation: nyAuroraB 22s ease-in-out infinite alternate;
+}
+
+@keyframes nyAuroraA {
+    0% { transform: translate3d(-3%, 0, 0) rotate(-4deg) scale(1); opacity: 0.42; }
+    100% { transform: translate3d(4%, 3%, 0) rotate(3deg) scale(1.08); opacity: 0.7; }
+}
+
+@keyframes nyAuroraB {
+    0% { transform: translate3d(2%, 0, 0) rotate(3deg) scale(1.05); opacity: 0.6; }
+    100% { transform: translate3d(-4%, 4%, 0) rotate(-3deg) scale(1); opacity: 0.38; }
+}
+
+.ny-bg-moon-crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(148, 163, 184, 0.28);
+    box-shadow: inset 1px 1px 4px rgba(71, 85, 105, 0.35);
+}
+
+.ny-bg-moon-crater-a { width: 20%; height: 20%; top: 22%; left: 26%; }
+.ny-bg-moon-crater-b { width: 13%; height: 13%; top: 58%; left: 58%; }
+.ny-bg-moon-crater-c { width: 9%; height: 9%; top: 30%; left: 66%; }
+
+.ny-bg-shooting {
+    position: absolute;
+    width: 140px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(224, 242, 254, 0.95));
+    transform: rotate(28deg);
+    opacity: 0;
+    filter: drop-shadow(0 0 6px rgba(224, 242, 254, 0.8));
+    animation: nyShooting 9s ease-in infinite;
+}
+
+.ny-bg-shooting-a { top: 18%; left: -12%; animation-delay: 2.5s; }
+.ny-bg-shooting-b { top: 34%; left: 30%; animation-delay: 7s; animation-duration: 11s; }
+
+@keyframes nyShooting {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(28deg); }
+    6% { opacity: 1; }
+    18% { opacity: 0; transform: translate3d(58vw, 26vh, 0) rotate(28deg); }
+    100% { opacity: 0; transform: translate3d(58vw, 26vh, 0) rotate(28deg); }
+}
+
+.ny-bg-forest {
+    position: absolute;
+    left: 0;
+    bottom: 18%;
+    width: 100%;
+    height: 26%;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.ny-bg-flake {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.75);
+}
+
+@keyframes nyBgFall {
+    from { transform: translate3d(0, -10px, 0); }
+    50% { transform: translate3d(calc(var(--ny-drift, 24px) / 2), 52vh, 0); }
+    to { transform: translate3d(var(--ny-drift, 24px), 105vh, 0); }
+}
+
+.ny-bg-hill-mid {
+    bottom: -20%;
+    height: 44%;
+    background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 70%, #93c5fd 100%);
+    opacity: 0.78;
+    transform: rotate(-1deg);
+}
+
+.ny-bg-lantern {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    border-radius: 4px;
+    background: radial-gradient(circle at 50% 35%, #fff7d6, #fbbf24 60%, #b45309 100%);
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.8), 0 0 40px rgba(251, 191, 36, 0.35);
+    animation: nyLantern 3.6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes nyLantern {
+    0%, 100% { opacity: 0.55; transform: translateY(0) scale(1); }
+    50% { opacity: 1; transform: translateY(-4px) scale(1.1); }
+}
